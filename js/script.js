@@ -197,13 +197,86 @@
     });
   });
 
-  // Memory photos are previewed locally and never uploaded.
-  document.querySelectorAll(".memory-card").forEach((card) => {
+  // Memory gallery: persist photos and captions locally with IndexedDB.
+  const memoryCards = document.querySelectorAll(".memory-card");
+  const memoryDBPromise = new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("IndexedDB is unavailable"));
+      return;
+    }
+    const request = indexedDB.open("merry-christmas-memory-gallery", 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("memories")) {
+        db.createObjectStore("memories", { keyPath: "id" });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Could not open memory database"));
+  });
+
+  async function readMemory(id) {
+    const db = await memoryDBPromise;
+    return new Promise((resolve, reject) => {
+      const request = db.transaction("memories", "readonly").objectStore("memories").get(id);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function writeMemory(record) {
+    const db = await memoryDBPromise;
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("memories", "readwrite");
+      transaction.objectStore("memories").put(record);
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error || new Error("Memory save was cancelled"));
+    });
+  }
+
+  memoryCards.forEach((card, index) => {
+    const id = String(index + 1);
     const fileInput = card.querySelector(".file-input");
     const preview = card.querySelector(".memory-preview");
     const placeholder = card.querySelector(".photo-placeholder");
     const status = card.querySelector(".photo-status");
+    const dateInput = card.querySelector(".memory-date");
+    const captionInput = card.querySelector(".memory-caption");
     let currentUrl = null;
+    let record = { id, date: "", caption: "", image: null };
+
+    function showSavedImage(blob) {
+      if (!blob) return;
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = URL.createObjectURL(blob);
+      preview.src = currentUrl;
+      preview.hidden = false;
+      placeholder.hidden = true;
+      status.textContent = "SAVED LOCALLY";
+    }
+
+    async function persistRecord(message) {
+      try {
+        await writeMemory(record);
+        status.textContent = record.image ? "SAVED LOCALLY" : "DETAILS SAVED";
+        if (message) showToast(message);
+      } catch (_error) {
+        status.textContent = "NOT SAVED";
+        showToast("บันทึกไม่สำเร็จ พื้นที่จัดเก็บอาจไม่เพียงพอ");
+      }
+    }
+
+    readMemory(id).then((saved) => {
+      if (!saved) return;
+      record = { ...record, ...saved };
+      dateInput.value = record.date || "";
+      captionInput.value = record.caption || "";
+      showSavedImage(record.image);
+      if (!record.image) status.textContent = "DETAILS SAVED";
+    }).catch(() => {
+      status.textContent = "LOCAL SAVE UNAVAILABLE";
+    });
 
     fileInput.addEventListener("change", () => {
       const file = fileInput.files && fileInput.files[0];
@@ -218,13 +291,23 @@
         fileInput.value = "";
         return;
       }
+      record.image = file;
+      showSavedImage(file);
+      persistRecord("บันทึกความทรงจำไว้ในอุปกรณ์นี้แล้ว");
+    });
+
+    dateInput.addEventListener("change", () => {
+      record.date = dateInput.value;
+      persistRecord("บันทึกวันที่แล้ว");
+    });
+
+    captionInput.addEventListener("change", () => {
+      record.caption = captionInput.value.trim();
+      persistRecord("บันทึกคำบรรยายแล้ว");
+    });
+
+    window.addEventListener("pagehide", () => {
       if (currentUrl) URL.revokeObjectURL(currentUrl);
-      currentUrl = URL.createObjectURL(file);
-      preview.src = currentUrl;
-      preview.hidden = false;
-      placeholder.hidden = true;
-      status.textContent = "PHOTO ADDED";
-      showToast("เพิ่มรูปตัวอย่างแล้ว — รูปยังอยู่ในเบราว์เซอร์นี้เท่านั้น");
     });
   });
 
