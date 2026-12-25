@@ -345,3 +345,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .memory-preview{transition:none!important}
   .music-toggle:before{display:none}
 }
+
+
+/* SIMPLE NAV + LOCAL MEMORY POLISH */
+.nav-links{display:flex;align-items:center;gap:clamp(12px,2vw,26px);margin-left:auto;margin-right:22px}
+.nav-links a{color:var(--muted);font:9px var(--mono);letter-spacing:.09em;transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--gold-soft)}
+.memory-note{line-height:1.8}
+@media(max-width:760px){.nav-links{display:none}}
