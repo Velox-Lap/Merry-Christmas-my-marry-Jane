@@ -85,6 +85,41 @@
     greetingMessage.textContent = choices[Math.floor(Math.random() * choices.length)];
   });
 
+  // Private reflection: visitor answers stay in page memory and are erased on submit or navigation.
+  const reflectionForm = document.getElementById("reflection-form");
+  const reflectionStrength = document.getElementById("reflection-strength");
+  const reflectionGrowth = document.getElementById("reflection-growth");
+  const reflectionError = document.getElementById("reflection-error");
+  const reflectionResults = document.getElementById("reflection-results");
+
+  function clearReflectionAnswers() {
+    if (reflectionForm) reflectionForm.reset();
+  }
+
+  if (reflectionForm) {
+    window.addEventListener("pagehide", clearReflectionAnswers);
+    reflectionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const hasStrength = reflectionStrength.value.trim().length > 0;
+      const hasGrowth = reflectionGrowth.value.trim().length > 0;
+
+      if (!hasStrength || !hasGrowth) {
+        reflectionError.textContent = "กรุณาตอบทั้งสองข้อก่อนเปิดอ่านคำตอบ";
+        (hasStrength ? reflectionGrowth : reflectionStrength).focus();
+        return;
+      }
+
+      reflectionError.textContent = "";
+      clearReflectionAnswers();
+      reflectionForm.hidden = true;
+      reflectionResults.hidden = false;
+      reflectionResults.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    });
+  }
+
   // The four-digit code unlocks the client-side letter.
   const secretForm = document.getElementById("secret-form");
   const secretCode = document.getElementById("secret-code");
@@ -142,7 +177,7 @@
         // The button still updates for this page session if storage is unavailable.
       }
       renderVoucher(card, true);
-      showToast("เก็บคูปองเข้ากระเป๋าแล้ว ♡");
+      showToast("เก็บคูปองเข้ากระเป๋าแล้ว");
     });
   });
 
