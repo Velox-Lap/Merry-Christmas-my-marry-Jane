@@ -60,6 +60,7 @@
   const treeScene = document.getElementById("tree-scene");
   const treeButton = document.getElementById("tree-button");
   const secondaryTreeButton = document.getElementById("tree-button-secondary");
+  const secondaryTreeLabel = secondaryTreeButton.querySelector(".tree-action-label");
   const greetingButton = document.getElementById("greeting-button");
   const greetingMessage = document.getElementById("greeting-message");
   const wishes = [
@@ -76,7 +77,7 @@
     treeScene.classList.toggle("is-lit", lightsOn);
     const label = lightsOn ? "ปิดไฟต้นคริสต์มาส" : "เปิดไฟต้นคริสต์มาส";
     treeButton.setAttribute("aria-label", label);
-    secondaryTreeButton.innerHTML = label + " <span>↗</span>";
+    secondaryTreeLabel.textContent = label;
   }
   treeButton.addEventListener("click", toggleTreeLights);
   secondaryTreeButton.addEventListener("click", toggleTreeLights);
@@ -85,15 +86,31 @@
     greetingMessage.textContent = choices[Math.floor(Math.random() * choices.length)];
   });
 
-  // Private reflection: visitor answers stay in page memory and are erased on submit or navigation.
+  // Private reflection: never write answers to storage or send them anywhere.
   const reflectionForm = document.getElementById("reflection-form");
   const reflectionStrength = document.getElementById("reflection-strength");
   const reflectionGrowth = document.getElementById("reflection-growth");
   const reflectionError = document.getElementById("reflection-error");
   const reflectionResults = document.getElementById("reflection-results");
+  const reflectionSkip = document.getElementById("reflection-skip");
 
   function clearReflectionAnswers() {
     if (reflectionForm) reflectionForm.reset();
+    if (reflectionStrength) reflectionStrength.value = "";
+    if (reflectionGrowth) reflectionGrowth.value = "";
+  }
+
+  function revealReflectionAnswers() {
+    if (!reflectionForm || !reflectionResults) return;
+    clearReflectionAnswers();
+    reflectionForm.hidden = true;
+    reflectionResults.hidden = false;
+    reflectionResults.setAttribute("tabindex", "-1");
+    reflectionResults.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start"
+    });
+    window.setTimeout(() => reflectionResults.focus({ preventScroll: true }), reduceMotion ? 0 : 350);
   }
 
   if (reflectionForm) {
@@ -102,21 +119,20 @@
       event.preventDefault();
       const hasStrength = reflectionStrength.value.trim().length > 0;
       const hasGrowth = reflectionGrowth.value.trim().length > 0;
-
       if (!hasStrength || !hasGrowth) {
-        reflectionError.textContent = "กรุณาตอบทั้งสองข้อก่อนเปิดอ่านคำตอบ";
+        reflectionError.textContent = "ถ้าต้องการตอบ กรุณาเขียนให้ครบทั้งสองข้อ หรือเลือกข้ามเพื่ออ่านคำตอบได้เลย";
         (hasStrength ? reflectionGrowth : reflectionStrength).focus();
         return;
       }
-
       reflectionError.textContent = "";
-      clearReflectionAnswers();
-      reflectionForm.hidden = true;
-      reflectionResults.hidden = false;
-      reflectionResults.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "start"
-      });
+      revealReflectionAnswers();
+    });
+  }
+
+  if (reflectionSkip) {
+    reflectionSkip.addEventListener("click", () => {
+      if (reflectionError) reflectionError.textContent = "";
+      revealReflectionAnswers();
     });
   }
 
@@ -161,7 +177,7 @@
     const button = card.querySelector(".claim-button");
     button.disabled = isClaimed;
     button.querySelector("span").textContent = isClaimed ? "เก็บเข้ากระเป๋าแล้ว" : "เก็บคูปองนี้";
-    button.querySelector("b").textContent = isClaimed ? "✓" : "＋";
+    
     card.classList.toggle("is-claimed", isClaimed);
   }
 
