@@ -1,0 +1,235 @@
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Sparse, slow snowfall.
+  const snowLayer = document.getElementById("snow-layer");
+  if (snowLayer && !reduceMotion) {
+    const fragment = document.createDocumentFragment();
+    const count = window.innerWidth < 640 ? 16 : 25;
+    for (let i = 0; i < count; i += 1) {
+      const flake = document.createElement("i");
+      flake.className = "snowflake";
+      flake.style.setProperty("--left", Math.random() * 100 + "%");
+      flake.style.setProperty("--size", (2 + Math.random() * 2) + "px");
+      flake.style.setProperty("--opacity", (0.16 + Math.random() * 0.25).toFixed(2));
+      flake.style.setProperty("--duration", (19 + Math.random() * 15) + "s");
+      flake.style.setProperty("--delay", (-Math.random() * 30) + "s");
+      flake.style.setProperty("--drift", (-24 + Math.random() * 48) + "px");
+      fragment.appendChild(flake);
+    }
+    snowLayer.appendChild(fragment);
+  }
+
+  // Scroll reveal; reduced-motion users see content immediately.
+  const revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  // Elapsed time since 31 July 2026, midnight in Bangkok.
+  const relationshipStart = new Date("2026-07-31T00:00:00+07:00").getTime();
+  const daysNode = document.getElementById("days");
+  const hoursNode = document.getElementById("hours");
+  const minutesNode = document.getElementById("minutes");
+  const secondsNode = document.getElementById("seconds");
+
+  function updateCounter() {
+    const elapsed = Math.max(0, Date.now() - relationshipStart);
+    const totalSeconds = Math.floor(elapsed / 1000);
+    daysNode.textContent = String(Math.floor(totalSeconds / 86400)).padStart(3, "0");
+    hoursNode.textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+    minutesNode.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+    secondsNode.textContent = String(totalSeconds % 60).padStart(2, "0");
+  }
+  updateCounter();
+  window.setInterval(updateCounter, 1000);
+
+  // Christmas tree lights and rotating greeting.
+  const treeScene = document.getElementById("tree-scene");
+  const treeButton = document.getElementById("tree-button");
+  const secondaryTreeButton = document.getElementById("tree-button-secondary");
+  const greetingButton = document.getElementById("greeting-button");
+  const greetingMessage = document.getElementById("greeting-message");
+  const wishes = [
+    "ขอให้ทุกวันของเธอมีเรื่องเล็ก ๆ ที่ทำให้ยิ้มได้",
+    "ขอให้ปีนี้ใจดีกับเธอ และมีคนคอยอยู่ข้าง ๆ เสมอ",
+    "ขอให้ความฝันของเธอค่อย ๆ กลายเป็นความจริงทีละเรื่อง",
+    "ขอให้เธอภูมิใจในตัวเอง เหมือนที่เค้าภูมิใจในตัวเธอ",
+    "ไม่ว่าจะเป็นวันธรรมดาหรือวันพิเศษ ขอให้เธอมีความสุขนะ",
+    "ขอให้เราได้สร้างความทรงจำดี ๆ ด้วยกันไปอีกเยอะเลย"
+  ];
+  let lightsOn = false;
+  function toggleTreeLights() {
+    lightsOn = !lightsOn;
+    treeScene.classList.toggle("is-lit", lightsOn);
+    const label = lightsOn ? "ปิดไฟต้นคริสต์มาส" : "เปิดไฟต้นคริสต์มาส";
+    treeButton.setAttribute("aria-label", label);
+    secondaryTreeButton.innerHTML = label + " <span>↗</span>";
+  }
+  treeButton.addEventListener("click", toggleTreeLights);
+  secondaryTreeButton.addEventListener("click", toggleTreeLights);
+  greetingButton.addEventListener("click", () => {
+    const choices = wishes.filter((wish) => wish !== greetingMessage.textContent);
+    greetingMessage.textContent = choices[Math.floor(Math.random() * choices.length)];
+  });
+
+  // The four-digit code unlocks the client-side letter.
+  const secretForm = document.getElementById("secret-form");
+  const secretCode = document.getElementById("secret-code");
+  const secretError = document.getElementById("secret-error");
+  const secretLocked = document.getElementById("secret-locked");
+  const secretUnlocked = document.getElementById("secret-unlocked");
+  secretForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (secretCode.value.trim() === "0731") {
+      secretLocked.hidden = true;
+      secretUnlocked.hidden = false;
+      secretError.textContent = "";
+    } else {
+      secretError.textContent = "รหัสยังไม่ถูกต้อง ลองอีกครั้งนะ";
+      secretCode.value = "";
+      secretCode.focus();
+    }
+  });
+
+  // Claimed vouchers are saved in localStorage on this browser only.
+  const voucherStorageKey = "merry-christmas-2026-vouchers";
+  let claimedVouchers = {};
+  try {
+    claimedVouchers = JSON.parse(localStorage.getItem(voucherStorageKey) || "{}") || {};
+  } catch (_error) {
+    claimedVouchers = {};
+  }
+
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+  }
+
+  function renderVoucher(card, isClaimed) {
+    const button = card.querySelector(".claim-button");
+    button.disabled = isClaimed;
+    button.querySelector("span").textContent = isClaimed ? "เก็บเข้ากระเป๋าแล้ว" : "เก็บคูปองนี้";
+    button.querySelector("b").textContent = isClaimed ? "✓" : "＋";
+    card.classList.toggle("is-claimed", isClaimed);
+  }
+
+  document.querySelectorAll(".voucher-card").forEach((card) => {
+    const id = card.dataset.voucher;
+    renderVoucher(card, Boolean(claimedVouchers[id]));
+    card.querySelector(".claim-button").addEventListener("click", () => {
+      if (claimedVouchers[id]) return;
+      claimedVouchers[id] = true;
+      try {
+        localStorage.setItem(voucherStorageKey, JSON.stringify(claimedVouchers));
+      } catch (_error) {
+        // The button still updates for this page session if storage is unavailable.
+      }
+      renderVoucher(card, true);
+      showToast("เก็บคูปองเข้ากระเป๋าแล้ว ♡");
+    });
+  });
+
+  // Memory photos are previewed locally and never uploaded.
+  document.querySelectorAll(".memory-card").forEach((card) => {
+    const fileInput = card.querySelector(".file-input");
+    const preview = card.querySelector(".memory-preview");
+    const placeholder = card.querySelector(".photo-placeholder");
+    const status = card.querySelector(".photo-status");
+    let currentUrl = null;
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("กรุณาเลือกไฟล์รูปภาพ");
+        fileInput.value = "";
+        return;
+      }
+      if (file.size > 12 * 1024 * 1024) {
+        showToast("รูปมีขนาดใหญ่เกินไป (สูงสุด 12 MB)");
+        fileInput.value = "";
+        return;
+      }
+      if (currentUrl) URL.revokeObjectURL(currentUrl);
+      currentUrl = URL.createObjectURL(file);
+      preview.src = currentUrl;
+      preview.hidden = false;
+      placeholder.hidden = true;
+      status.textContent = "PHOTO ADDED";
+      showToast("เพิ่มรูปตัวอย่างแล้ว — รูปยังอยู่ในเบราว์เซอร์นี้เท่านั้น");
+    });
+  });
+
+  // Original soft synthesized bell tones; no music file or external track is used.
+  const musicToggle = document.getElementById("music-toggle");
+  const musicLabel = document.getElementById("music-label");
+  let audioContext = null;
+  let musicInterval = null;
+  let musicPlaying = false;
+  const bellNotes = [659.25, 783.99, 987.77, 783.99];
+
+  function playBellNote(frequency, startAt) {
+    if (!audioContext) return;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency, startAt);
+    gain.gain.setValueAtTime(0.0001, startAt);
+    gain.gain.exponentialRampToValueAtTime(0.035, startAt + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.15);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + 1.2);
+  }
+
+  function playBellPhrase() {
+    if (!audioContext || audioContext.state !== "running") return;
+    const startAt = audioContext.currentTime + 0.08;
+    bellNotes.forEach((frequency, index) => playBellNote(frequency, startAt + index * 0.48));
+  }
+
+  musicToggle.addEventListener("click", async () => {
+    if (!musicPlaying) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับเสียงบรรยากาศ");
+        return;
+      }
+      try {
+        if (!audioContext) audioContext = new AudioContextClass();
+        await audioContext.resume();
+        musicPlaying = true;
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicLabel.textContent = "MUSIC ON";
+        playBellPhrase();
+        musicInterval = window.setInterval(playBellPhrase, 7200);
+      } catch (_error) {
+        showToast("ไม่สามารถเปิดเสียงได้ในขณะนี้");
+      }
+    } else {
+      musicPlaying = false;
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicLabel.textContent = "MUSIC OFF";
+      window.clearInterval(musicInterval);
+      if (audioContext) audioContext.suspend();
+    }
+  });
+})();
