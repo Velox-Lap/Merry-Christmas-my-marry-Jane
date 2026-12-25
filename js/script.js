@@ -283,4 +283,22 @@
       if (audioContext) audioContext.suspend();
     }
   });
+
+    // Visual-only page progress indicator. It does not touch existing feature state.
+  const pageProgressBar = document.getElementById("page-progress-bar");
+  if (pageProgressBar) {
+    let progressFrame = 0;
+    const updatePageProgress = () => {
+      if (progressFrame) return;
+      progressFrame = window.requestAnimationFrame(() => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+        pageProgressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+        progressFrame = 0;
+      });
+    };
+    window.addEventListener("scroll", updatePageProgress, { passive: true });
+    window.addEventListener("resize", updatePageProgress, { passive: true });
+    updatePageProgress();
+  }
 })();
