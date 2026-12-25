@@ -137,3 +137,70 @@
   .reflection-result-heading h3{font-size:26px}
   .reflection-answer{padding:20px}
 }
+
+
+/* TECH CHRISTMAS 2026 — subtle futuristic visual layer */
+:root{
+  --tech-cyan:#8ADDE0;
+  --tech-cyan-soft:rgba(138,221,224,.16);
+  --tech-line:rgba(138,221,224,.17);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(34,111,104,.13),transparent 32rem),
+    radial-gradient(ellipse at 88% 34%,rgba(212,175,55,.055),transparent 30rem),
+    linear-gradient(rgba(138,221,224,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(138,221,224,.025) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,44px 44px,44px 44px,auto;
+  background-attachment:fixed;
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px);
+}
+.site-header,.site-footer,.site-header *,.site-footer *{position:relative}
+.site-header{background:rgba(10,18,17,.82);border-bottom-color:var(--tech-line);box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.brand-mark:before{border-bottom-color:var(--tech-cyan)}
+.brand b,.eyebrow,.mini-label,.card-topline span:last-child,.time-footer span:last-child{color:var(--tech-cyan)}
+.eyebrow-line{background:linear-gradient(90deg,var(--tech-cyan),var(--gold))}
+.hero-title span,.section-heading h2 em{ text-shadow:0 0 32px rgba(138,221,224,.12)}
+.button{border-color:var(--tech-cyan);background:var(--tech-cyan);color:#081615;box-shadow:0 0 24px rgba(138,221,224,.10)}
+.button:hover{color:var(--tech-cyan);background:rgba(138,221,224,.035);box-shadow:0 0 28px rgba(138,221,224,.13)}
+.christmas-card,.bento-card,.voucher-card,.reflection-panel{
+  border-color:rgba(138,221,224,.16);
+  background-color:rgba(17,31,28,.88);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 18px 55px rgba(0,0,0,.12);
+}
+.christmas-card{background:
+  linear-gradient(135deg,rgba(138,221,224,.055),transparent 38%),
+  radial-gradient(ellipse at 50% 42%,rgba(212,175,55,.075),transparent 53%),
+  linear-gradient(145deg,#172923,#101C1A)}
+.christmas-card:before{border-color:rgba(138,221,224,.08)}
+.card-topline span:last-child,.mini-label{letter-spacing:.16em}
+.tree-glow{background:rgba(138,221,224,.12)}
+.tree-star{clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.tree-scene.is-lit .tree-star{background:#B8F5ED;filter:drop-shadow(0 0 10px rgba(138,221,224,.95)) drop-shadow(0 0 20px rgba(138,221,224,.5))}
+.tree-scene.is-lit .tree-light{background:#A7F0E7;box-shadow:0 0 8px 3px rgba(138,221,224,.38),0 0 18px rgba(138,221,224,.42)}
+.time-icon{border-color:var(--tech-line);color:var(--tech-cyan)}
+.secret-form input:focus,.memory-date:focus,.memory-caption:focus{border-color:var(--tech-cyan);box-shadow:0 1px 0 var(--tech-cyan)}
+.voucher-card:hover{border-color:rgba(138,221,224,.42);box-shadow:0 12px 34px rgba(0,0,0,.18),0 0 22px rgba(138,221,224,.045)}
+.voucher-art{border-color:rgba(138,221,224,.12);background-image:linear-gradient(rgba(138,221,224,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(138,221,224,.035) 1px,transparent 1px);background-size:18px 18px}
+.voucher-art:before,.voucher-art:after{border-color:rgba(138,221,224,.2)}
+.voucher-art-label{color:#BCEBE4}
+.claim-button{color:var(--tech-cyan)}
+.photo-picker{border-color:rgba(138,221,224,.28)}
+.photo-picker:hover{background:rgba(138,221,224,.12)}
+.private-tag{border-color:var(--tech-line);color:var(--tech-cyan)}
+.reflection-answer,.reflection-closing{border-color:var(--tech-line)}
+.toast{border-color:var(--tech-line);background:#122521;color:#BCEBE4;box-shadow:0 10px 40px rgba(0,0,0,.28)}
+.site-footer{border-top-color:var(--tech-line)}
+.footer-inner b{color:var(--tech-cyan)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--tech-cyan);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .christmas-card,.bento-card,.reflection-panel{transition:border-color .35s,box-shadow .35s,transform .35s}
+  .christmas-card:hover{border-color:rgba(138,221,224,.3);box-shadow:0 24px 70px rgba(0,0,0,.25),0 0 34px rgba(138,221,224,.045)}
+}
+@media(max-width:640px){
+  body{background-size:auto,auto,34px 34px,34px 34px,auto}
+}
