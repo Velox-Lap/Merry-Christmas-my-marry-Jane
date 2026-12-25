@@ -1,6 +1,6 @@
 # Merry Christmas 2026 — For You
 
-A responsive, mobile-first Christmas microsite built with semantic HTML, custom CSS, and vanilla JavaScript. It is a static site and can be deployed directly to Vercel or Netlify.
+A responsive, mobile-first Christmas microsite built with semantic HTML, custom CSS, and vanilla JavaScript. The private reflection section is placed immediately after the hero and linked from the navigation. It is a static site and can be deployed directly to Vercel or Netlify.
 
 ## Project structure
 
@@ -26,7 +26,7 @@ Open \`index.html\` in a modern browser, or serve this directory with any static
 - Real-time elapsed-time counter since 31 July 2026 (Bangkok timezone).
 - Secret letter unlocked with code \`0731\`.
 - Three claimable gift vouchers; claimed states are stored in the current browser's localStorage.
-- Private two-question reflection flow; the prepared response appears after submission, while visitor answers are never transmitted or saved.
+- Private two-question reflection flow directly after the hero; visitors can answer privately or skip, then reveal the prepared response. Answers are cleared and never transmitted or saved.
 - Four memory slots with local image previews, dates, and captions.
 - Slow minimal snowfall and reduced-motion support.
 - No account, backend, build step, or environment variables required.
@@ -46,7 +46,7 @@ Import this GitHub repository in Netlify. Set the base directory to the reposito
 - The secret code is checked in the browser; it is a playful reveal interaction, not an authentication or security system.
 - Memory photos are previewed through temporary browser object URLs. They are not uploaded to a server and are not retained after the page is closed or refreshed.
 - Voucher claims are stored only in this browser's localStorage on this device.
-- No analytics, tracking, remote form submission, or third-party backend is configured. Reflection answers are cleared when the visitor opens the prepared response or leaves the page.
+- No analytics, tracking, remote form submission, or third-party backend is configured. Reflection answers are cleared when the visitor opens the prepared response or leaves the page; the skip control also clears any text before revealing the response.
 
 ## Fonts
 
