@@ -26,6 +26,7 @@ Open \`index.html\` in a modern browser, or serve this directory with any static
 - Real-time elapsed-time counter since 31 July 2026 (Bangkok timezone).
 - Secret letter unlocked with code \`0731\`.
 - Three claimable gift vouchers; claimed states are stored in the current browser's localStorage.
+- Private two-question reflection flow; the prepared response appears after submission, while visitor answers are never transmitted or saved.
 - Four memory slots with local image previews, dates, and captions.
 - Slow minimal snowfall and reduced-motion support.
 - No account, backend, build step, or environment variables required.
@@ -45,7 +46,7 @@ Import this GitHub repository in Netlify. Set the base directory to the reposito
 - The secret code is checked in the browser; it is a playful reveal interaction, not an authentication or security system.
 - Memory photos are previewed through temporary browser object URLs. They are not uploaded to a server and are not retained after the page is closed or refreshed.
 - Voucher claims are stored only in this browser's localStorage on this device.
-- No analytics, tracking, form submission, or third-party backend is configured.
+- No analytics, tracking, remote form submission, or third-party backend is configured. Reflection answers are cleared when the visitor opens the prepared response or leaves the page.
 
 ## Fonts
 
