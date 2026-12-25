@@ -16,7 +16,7 @@
   <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="brand-mark">✳</span><span>Merry Christmas <b>2026</b></span></a>
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span><span>Merry Christmas <b>2026</b></span></a>
       <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" title="เปิดเสียงกระดิ่งบรรยากาศ">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span id="music-label">MUSIC OFF</span>
@@ -27,7 +27,7 @@
   <main>
     <section class="hero container" id="home">
       <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-line"></span> DECEMBER 25, 2026 <i>✳</i> A LITTLE MOMENT FOR US</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> DECEMBER 25, 2026 A LITTLE MOMENT FOR US</p>
         <h1 class="hero-title">Merry Christmas,<span>หย่งหยี.</span></h1>
         <p class="hero-description">ปีนี้เค้ามีของขวัญชิ้นเล็ก ๆ อยากให้เธอค่อย ๆ เปิดดู<br>ขอให้ช่วงเวลานี้เป็นอีกหนึ่งความทรงจำที่ดีของเรานะ</p>
         <a class="button button-primary" href="#vouchers"><span>เปิดกล่องของขวัญ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
@@ -38,14 +38,14 @@
           <div class="card-topline"><span>THE LITTLE CHRISTMAS TREE</span><span>NO. 0731</span></div>
           <button class="tree-button" id="tree-button" type="button" aria-label="เปิดไฟต้นคริสต์มาส">
             <div class="tree-scene" id="tree-scene">
-              <div class="tree-glow"></div><span class="tree-star">✦</span>
+              <div class="tree-glow"></div><span class="tree-star" aria-hidden="true"></span>
               <div class="tree-layer layer-one"></div><div class="tree-layer layer-two"></div><div class="tree-layer layer-three"></div><div class="tree-trunk"></div>
               <i class="tree-light light-one"></i><i class="tree-light light-two"></i><i class="tree-light light-three"></i><i class="tree-light light-four"></i><i class="tree-light light-five"></i><i class="tree-light light-six"></i>
               <span class="tree-bauble bauble-one"></span><span class="tree-bauble bauble-two"></span><span class="tree-bauble bauble-three"></span>
             </div>
           </button>
           <div class="tree-message"><span class="mini-label">A WISH FOR YOU</span><p id="greeting-message" aria-live="polite">ขอให้ทุกวันของเธอมีเรื่องเล็ก ๆ ที่ทำให้ยิ้มได้</p></div>
-          <div class="tree-actions"><button class="text-button" type="button" id="tree-button-secondary">เปิดไฟต้นคริสต์มาส <span>↗</span></button><button class="shuffle-button" type="button" id="greeting-button" aria-label="สุ่มคำอวยพร">↻</button></div>
+          <div class="tree-actions"><button class="text-button" type="button" id="tree-button-secondary">เปิดไฟต้นคริสต์มาส <span>↗</span></button><button class="shuffle-button" type="button" id="greeting-button" aria-label="สุ่มคำอวยพร">SHUFFLE</button></div>
         </article>
         <span class="visual-caption">A SMALL LIGHT, JUST FOR YOU</span>
       </div>
@@ -57,7 +57,7 @@
       <div class="bento-grid">
         <article class="bento-card time-card reveal">
           <div class="card-heading"><span class="mini-label">TIME SINCE 31 JULY 2026</span><span class="card-index">01</span></div>
-          <div class="time-intro"><span class="time-icon">✳</span><span>And counting, every second.</span></div>
+          <div class="time-intro"><span class="time-icon">31</span><span>And counting, every second.</span></div>
           <div class="timer" aria-label="เวลาที่ผ่านไป">
             <div class="time-unit"><strong id="days">000</strong><span>DAYS</span></div><div class="time-separator">:</div>
             <div class="time-unit"><strong id="hours">00</strong><span>HOURS</span></div><div class="time-separator">:</div>
@@ -71,38 +71,89 @@
           <div class="secret-content" id="secret-locked">
             <span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
             <h3>One little secret.</h3><p>มีข้อความอีกหนึ่งข้อความซ่อนอยู่ตรงนี้<br>ลองใช้รหัสพิเศษของเราปลดล็อกดูสิ</p>
-            <form class="secret-form" id="secret-form"><label class="sr-only" for="secret-code">รหัสผ่าน 4 หลัก</label><input id="secret-code" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="• • • •"><button class="button button-small" type="submit">UNLOCK <span>↗</span></button></form>
+            <form class="secret-form" id="secret-form"><label class="sr-only" for="secret-code">รหัสผ่าน 4 หลัก</label><input id="secret-code" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000"><button class="button button-small" type="submit">UNLOCK <span>↗</span></button></form>
             <p class="form-error" id="secret-error" aria-live="polite"></p>
           </div>
-          <div class="secret-unlocked" id="secret-unlocked" hidden><span class="unlocked-mark">✳ UNLOCKED</span><h3>ถึงคนพิเศษของเค้า</h3><p>ขอบคุณที่เข้ามาเป็นความสุขในชีวิต ขอบคุณที่ยังอยู่ข้างกันและสร้างความทรงจำดี ๆ ด้วยกัน เค้าหวังว่าเราจะยังมองเห็นคุณค่าของกันและกันในทุกวัน และค่อย ๆ เติบโตไปด้วยกันแบบนี้อีกนานเลยนะ</p><span class="secret-sign">Always, with you.</span></div>
+          <div class="secret-unlocked" id="secret-unlocked" hidden><span class="unlocked-mark">SECRET LETTER / UNLOCKED</span><h3>ถึงคนพิเศษของเค้า</h3><p>ขอบคุณที่เข้ามาเป็นความสุขในชีวิต ขอบคุณที่ยังอยู่ข้างกันและสร้างความทรงจำดี ๆ ด้วยกัน เค้าหวังว่าเราจะยังมองเห็นคุณค่าของกันและกันในทุกวัน และค่อย ๆ เติบโตไปด้วยกันแบบนี้อีกนานเลยนะ</p><span class="secret-sign">Always, with you.</span></div>
         </article>
+      </div>
+    </section>
+
+
+    <section class="section container reflection-section" id="reflection">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">A PRIVATE MOMENT</p><h2>Two questions, <em>from the heart.</em></h2></div>
+        <p class="section-description">ก่อนอ่านสิ่งที่เค้าอยากบอก<br>อยากให้เธอลองตอบจากความรู้สึกจริง ๆ</p>
+      </div>
+      <div class="reflection-panel reveal">
+        <div class="reflection-private-note">
+          <span class="private-tag">PRIVATE / NOT SAVED</span>
+          <p><strong>คำตอบเป็นของเธอเท่านั้น</strong> ไม่ต้องตอบเพื่อให้เค้าเห็นก็ได้ เขียนไว้เตือนใจตัวเองหรือทบทวนความสัมพันธ์ก็พอ ข้อความจะไม่ถูกส่งไปที่ไหนและจะถูกล้างเมื่อกดเปิดคำตอบ</p>
+        </div>
+        <form class="reflection-form" id="reflection-form" autocomplete="off">
+          <div class="reflection-field">
+            <label for="reflection-strength"><span>01</span> ข้อดีของเค้าที่เธอชื่นชมมากที่สุด 1 อย่างคืออะไร?</label>
+            <p>เป็นสิ่งเล็ก ๆ หรือเรื่องสำคัญก็ได้ ลองนึกถึงสิ่งที่ทำให้เธอรู้สึกดี</p>
+            <textarea id="reflection-strength" maxlength="500" rows="3" placeholder="เขียนสิ่งที่เธอนึกถึง..." required></textarea>
+          </div>
+          <div class="reflection-field">
+            <label for="reflection-growth"><span>02</span> มีข้อเสียหรือสิ่งไหนที่อยากให้เค้าปรับปรุง 1 อย่างไหม?</label>
+            <p>ตอบตามจริงได้เลย ไม่จำเป็นต้องเลือกคำตอบที่สวยงาม</p>
+            <textarea id="reflection-growth" maxlength="500" rows="3" placeholder="สิ่งที่เธออยากบอก..." required></textarea>
+          </div>
+          <p class="reflection-error" id="reflection-error" role="alert" aria-live="polite"></p>
+          <button class="button reflection-submit" type="submit"><span>ส่งคำตอบเพื่อเปิดอ่านข้อความของเค้า</span><span aria-hidden="true">→</span></button>
+          <p class="reflection-disclaimer">ไม่มีการบันทึก ไม่มีการส่งข้อมูล และไม่มีใครสามารถกลับมาอ่านคำตอบของเธอได้</p>
+        </form>
+        <div class="reflection-results" id="reflection-results" hidden>
+          <div class="reflection-result-heading"><span class="private-tag">HIS THOUGHTS</span><h3>สิ่งที่เค้าอยากบอกเธอ</h3><p>ขอบคุณที่ลองทบทวนความรู้สึกของตัวเองนะ ต่อไปเป็นมุมมองที่เค้ามีต่อเธอ</p></div>
+          <div class="reflection-answer-grid">
+            <article class="reflection-answer">
+              <span class="answer-number">01 / WHAT I ADMIRE</span>
+              <h4>ข้อดีของเธอ</h4>
+              <p>ข้อดีของเธอมีเยอะมาก เค้าว่าเธอเรียนเก่ง มีความสามารถหลายอย่าง และถึงบางเรื่องจะไม่ถนัด เธอก็ยังพยายามจัดการมันได้ดีในแบบของตัวเอง</p>
+              <p>เค้าภูมิใจในตัวเธอมากนะ ภูมิใจที่ได้เห็นเธอเติบโต และภูมิใจที่ได้มีเธอเป็นแฟน</p>
+            </article>
+            <article class="reflection-answer">
+              <span class="answer-number">02 / SOMETHING TO CONSIDER</span>
+              <h4>สิ่งที่อยากให้ลองปรับ</h4>
+              <p>ข้อเสียของเธอมีไม่มาก เพราะเค้าเห็นว่าเธอพยายามเปลี่ยนแปลงและปรับตัวอยู่เสมอ แต่มีเรื่องหนึ่งที่เค้าอยากให้เธอลองใส่ใจ คือบางครั้งเธออาจยังไม่เห็นคุณค่าของบางสิ่งในวันที่มันยังอยู่ ไม่ว่าจะเป็นคน สัตว์ หรือสิ่งของ จนเมื่อเสียไปแล้วจึงค่อยนึกถึง</p>
+              <p>เค้าไม่ได้พูดเพื่อโทษเธอนะ แค่อยากให้เธอเห็นคุณค่าของสิ่งดี ๆ ในวันที่ยังมีมันอยู่ เพราะบางอย่างเมื่อผ่านไปแล้วอาจกลับมาเหมือนเดิมไม่ได้</p>
+            </article>
+          </div>
+          <div class="reflection-closing">
+            <p>เค้ากำลังพัฒนาตัวเอง ทั้งเรื่องการเงิน การงาน และสิ่งต่าง ๆ ในชีวิต ไม่ใช่เพื่อตัวเองเท่านั้น แต่เพราะเธอเป็นหนึ่งในแรงบันดาลใจสำคัญของเค้า</p>
+            <p>เค้าอยากเติบโตเป็นคนที่ดีขึ้น และอยากให้เราค่อย ๆ เรียนรู้ ปรับตัว และเติบโตไปด้วยกัน</p>
+            <span>ขอบคุณที่เป็นเธอนะ</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section container" id="vouchers">
       <div class="section-heading reveal"><div><p class="eyebrow">A FEW LITTLE PROMISES</p><h2>Gift <em>vouchers.</em></h2></div><p class="section-description">คูปองเล็ก ๆ ที่อยากมอบให้เธอ<br>เลือกเก็บไว้ใช้เมื่อไหร่ก็ได้เลย</p></div>
       <div class="voucher-grid">
-        <article class="voucher-card reveal" data-voucher="day"><div class="voucher-top"><span class="voucher-number">VOUCHER 001</span><span class="voucher-symbol">✳</span></div><div class="voucher-art art-day"><span>01</span><i>✦</i></div><div class="voucher-copy"><p class="mini-label">YOUR DAY, YOUR WAY</p><h3>คูปองตามใจ 1 วัน</h3><p>หนึ่งวันที่เธอเลือกได้เลยว่าอยากทำอะไร เค้าพร้อมไปด้วย</p></div><button class="claim-button" type="button"><span>เก็บคูปองนี้</span><b>＋</b></button></article>
-        <article class="voucher-card reveal" data-voucher="food"><div class="voucher-top"><span class="voucher-number">VOUCHER 002</span><span class="voucher-symbol">◇</span></div><div class="voucher-art art-food"><span>02</span><i>♡</i></div><div class="voucher-copy"><p class="mini-label">A TASTE OF HAPPINESS</p><h3>พาไปกินของอร่อย</h3><p>เลือกร้านที่อยากกินได้เลย มื้อนี้เค้าขอเป็นคนดูแลเอง</p></div><button class="claim-button" type="button"><span>เก็บคูปองนี้</span><b>＋</b></button></article>
-        <article class="voucher-card reveal" data-voucher="date"><div class="voucher-top"><span class="voucher-number">VOUCHER 003</span><span class="voucher-symbol">✧</span></div><div class="voucher-art art-date"><span>03</span><i>☾</i></div><div class="voucher-copy"><p class="mini-label">ANYWHERE WITH YOU</p><h3>ไปเดทที่ไหนก็ได้</h3><p>ให้เธอเลือกสถานที่ ส่วนเรื่องวันและแผนที่เหลือค่อยว่ากัน</p></div><button class="claim-button" type="button"><span>เก็บคูปองนี้</span><b>＋</b></button></article>
+        <article class="voucher-card reveal" data-voucher="day"><div class="voucher-top"><span class="voucher-number">VOUCHER 001</span><span class="voucher-symbol">01 / 03</span></div><div class="voucher-art art-day"><span>01</span><b class="voucher-art-label">YOUR DAY</b></div><div class="voucher-copy"><p class="mini-label">YOUR DAY, YOUR WAY</p><h3>คูปองตามใจ 1 วัน</h3><p>หนึ่งวันที่เธอเลือกได้เลยว่าอยากทำอะไร เค้าพร้อมไปด้วย</p></div><button class="claim-button" type="button"><span>เก็บคูปองนี้</span><b>＋</b></button></article>
+        <article class="voucher-card reveal" data-voucher="food"><div class="voucher-top"><span class="voucher-number">VOUCHER 002</span><span class="voucher-symbol">02 / 03</span></div><div class="voucher-art art-food"><span>02</span><b class="voucher-art-label">GOOD FOOD</b></div><div class="voucher-copy"><p class="mini-label">A TASTE OF HAPPINESS</p><h3>พาไปกินของอร่อย</h3><p>เลือกร้านที่อยากกินได้เลย มื้อนี้เค้าขอเป็นคนดูแลเอง</p></div><button class="claim-button" type="button"><span>เก็บคูปองนี้</span><b>＋</b></button></article>
+        <article class="voucher-card reveal" data-voucher="date"><div class="voucher-top"><span class="voucher-number">VOUCHER 003</span><span class="voucher-symbol">03 / 03</span></div><div class="voucher-art art-date"><span>03</span><b class="voucher-art-label">A DATE</b></div><div class="voucher-copy"><p class="mini-label">ANYWHERE WITH YOU</p><h3>ไปเดทที่ไหนก็ได้</h3><p>ให้เธอเลือกสถานที่ ส่วนเรื่องวันและแผนที่เหลือค่อยว่ากัน</p></div><button class="claim-button" type="button"><span>เก็บคูปองนี้</span><b>＋</b></button></article>
       </div>
-      <p class="voucher-footnote"><span>✳</span> กดเก็บคูปองไว้ในกระเป๋าได้เลย สถานะจะยังอยู่เมื่อกลับมาเปิดเว็บอีกครั้งบนอุปกรณ์เดิม</p>
+      <p class="voucher-footnote"><span>NOTE</span> กดเก็บคูปองไว้ในกระเป๋าได้เลย สถานะจะยังอยู่เมื่อกลับมาเปิดเว็บอีกครั้งบนอุปกรณ์เดิม</p>
     </section>
 
     <section class="section container memory-section" id="memories">
       <div class="section-heading reveal"><div><p class="eyebrow">THE YEAR IN LITTLE MOMENTS</p><h2>Our memory <em>lane.</em></h2></div><p class="section-description">พื้นที่เล็ก ๆ สำหรับรูปถ่ายของเรา<br>เพิ่มรูป วันที่ และคำบรรยายได้ด้วยตัวเอง</p></div>
       <div class="memory-grid">
-        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 1" hidden><div class="photo-placeholder"><span>01</span><b>✳</b><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-1"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-1" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 01</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 1"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 1"></article>
-        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 2" hidden><div class="photo-placeholder"><span>02</span><b>◇</b><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-2"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-2" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 02</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 2"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 2"></article>
-        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 3" hidden><div class="photo-placeholder"><span>03</span><b>✧</b><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-3"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-3" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 03</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 3"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 3"></article>
-        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 4" hidden><div class="photo-placeholder"><span>04</span><b>♡</b><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-4"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-4" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 04</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 4"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 4"></article>
+        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 1" hidden><div class="photo-placeholder"><span>01</span><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-1"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-1" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 01</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 1"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 1"></article>
+        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 2" hidden><div class="photo-placeholder"><span>02</span><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-2"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-2" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 02</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 2"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 2"></article>
+        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 3" hidden><div class="photo-placeholder"><span>03</span><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-3"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-3" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 03</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 3"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 3"></article>
+        <article class="memory-card reveal"><div class="memory-photo"><img class="memory-preview" alt="ความทรงจำที่ 4" hidden><div class="photo-placeholder"><span>04</span><small>YOUR MOMENT HERE</small></div><label class="photo-picker" for="memory-photo-4"><span>＋ เพิ่มรูป</span></label><input class="file-input" id="memory-photo-4" type="file" accept="image/*"></div><div class="memory-meta"><span>MEMORY / 04</span><span class="photo-status">NO PHOTO YET</span></div><input class="memory-date" type="date" aria-label="วันที่ของความทรงจำที่ 4"><input class="memory-caption" type="text" maxlength="70" placeholder="เขียนแคปชันสั้น ๆ..." aria-label="แคปชันความทรงจำที่ 4"></article>
       </div>
       <p class="memory-note">รูปภาพที่เลือกจะแสดงตัวอย่างในเบราว์เซอร์นี้เท่านั้น ไม่มีการอัปโหลดไปยังเซิร์ฟเวอร์</p>
     </section>
 
-    <section class="closing-section container reveal"><span class="closing-star">✳</span><p class="eyebrow">ONE LAST LITTLE WISH</p><h2>My favorite gift<br>is <em>you.</em></h2><p>ขอบคุณที่เป็นความทรงจำที่ดีของเค้าในปีนี้<br>และหวังว่าจะมีเรื่องราวดี ๆ ให้เราเก็บไว้ด้วยกันอีกเยอะเลย</p><span class="closing-sign">Merry Christmas, หย่งหยี ♡</span></section>
+    <section class="closing-section container reveal"><p class="eyebrow">ONE LAST LITTLE WISH</p><h2>My favorite gift<br>is <em>you.</em></h2><p>ขอบคุณที่เป็นความทรงจำที่ดีของเค้าในปีนี้<br>และหวังว่าจะมีเรื่องราวดี ๆ ให้เราเก็บไว้ด้วยกันอีกเยอะเลย</p><span class="closing-sign">Merry Christmas, หย่งหยี</span></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span>MERRY CHRISTMAS <b>2026</b></span><span>MADE WITH <i>♥</i> FOR YOU</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span>MERRY CHRISTMAS <b>2026</b></span><span>MADE FOR YOU</span><a href="#home">BACK TO TOP ↑</a></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
