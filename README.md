@@ -1,19 +1,52 @@
-# Merry Christmas — Just for You
+# Merry Christmas 2026 — For You
 
-A small Christmas surprise website built with HTML, CSS, and vanilla JavaScript.
+A responsive, mobile-first Christmas microsite built with semantic HTML, custom CSS, and vanilla JavaScript. It is a static site and can be deployed directly to Vercel or Netlify.
+
+## Project structure
+
+\`\`\`
+.
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── script.js
+└── README.md
+\`\`\`
 
 ## Run locally
-Open `index.html` in a modern browser.
+
+Open \`index.html\` in a modern browser, or serve this directory with any static file server.
 
 ## Features
-- Responsive Christmas-themed landing page.
-- Animated snowfall and decorative Christmas tree.
-- Personal Christmas letter.
-- Two-question reflection interaction.
-- Prepared answers are revealed after both fields are completed.
 
-## Privacy
-The reflection answers are handled only in page memory. They are not transmitted to a server, written to localStorage/sessionStorage, or included in the revealed content. The fields are cleared after submission and on page navigation.
+- Modern Minimal Christmas visual system: pine-dark background, champagne-gold accents, and subtle berry details.
+- Responsive, mobile-first hero with an interactive Christmas tree, lights, and randomized wishes.
+- Optional original synthesized bell tones controlled by the Music toggle.
+- Real-time elapsed-time counter since 31 July 2026 (Bangkok timezone).
+- Secret letter unlocked with code \`0731\`.
+- Three claimable gift vouchers; claimed states are stored in the current browser's localStorage.
+- Four memory slots with local image previews, dates, and captions.
+- Slow minimal snowfall and reduced-motion support.
+- No account, backend, build step, or environment variables required.
 
-## Dependencies
-Google Fonts (Italiana and Kanit). All application code is contained in `index.html`.
+## Deploy
+
+### Vercel
+
+Import this GitHub repository in Vercel. Use the repository root as the root directory, choose **Other** as the framework preset if prompted, and leave the Build Command empty. The static files are served from the project root.
+
+### Netlify
+
+Import this GitHub repository in Netlify. Set the base directory to the repository root, leave the Build command empty, and set the publish directory to \`.\`.
+
+## Privacy and local behavior
+
+- The secret code is checked in the browser; it is a playful reveal interaction, not an authentication or security system.
+- Memory photos are previewed through temporary browser object URLs. They are not uploaded to a server and are not retained after the page is closed or refreshed.
+- Voucher claims are stored only in this browser's localStorage on this device.
+- No analytics, tracking, form submission, or third-party backend is configured.
+
+## Fonts
+
+IBM Plex Sans Thai, Playfair Display, and JetBrains Mono are loaded from Google Fonts. An internet connection is needed to load the web fonts; fallback fonts are provided.
