@@ -130,6 +130,57 @@
       </div>
     </section>
 
+
+    <section class="section container reflection-section" id="reflection">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">A PRIVATE MOMENT</p><h2>Two questions, <em>from the heart.</em></h2></div>
+        <p class="section-description">ก่อนอ่านสิ่งที่เค้าอยากบอก<br>อยากให้เธอลองตอบจากความรู้สึกจริง ๆ</p>
+      </div>
+      <div class="reflection-panel reveal">
+        <div class="reflection-private-note">
+          <span class="private-tag">PRIVATE / NOT SAVED</span>
+          <p><strong>คำตอบเป็นของเธอเท่านั้น</strong> ไม่ต้องตอบเพื่อให้เค้าเห็นก็ได้ เขียนไว้ทบทวนความรู้สึกของตัวเองก็พอ ข้อความจะไม่ถูกส่งไปที่ไหน และจะถูกล้างเมื่อกดเปิดคำตอบ</p>
+        </div>
+        <form class="reflection-form" id="reflection-form" autocomplete="off">
+          <div class="reflection-field">
+            <label for="reflection-strength"><span>01</span> ข้อดีของเค้าที่เธอชื่นชมมากที่สุด 1 อย่างคืออะไร?</label>
+            <p>ลองนึกถึงสิ่งที่ทำให้เธอรู้สึกขอบคุณหรือรู้สึกดี</p>
+            <textarea id="reflection-strength" maxlength="500" rows="3" placeholder="เขียนสิ่งที่เธอนึกถึง..." required></textarea>
+          </div>
+          <div class="reflection-field">
+            <label for="reflection-growth"><span>02</span> มีข้อเสียหรือสิ่งไหนที่อยากให้เค้าปรับปรุง 1 อย่างไหม?</label>
+            <p>ตอบตามจริงได้เลย ไม่จำเป็นต้องเลือกคำตอบที่สวยงาม</p>
+            <textarea id="reflection-growth" maxlength="500" rows="3" placeholder="สิ่งที่เธออยากบอก..." required></textarea>
+          </div>
+          <p class="reflection-error" id="reflection-error" role="alert" aria-live="polite"></p>
+          <button class="button reflection-submit" type="submit"><span>เปิดอ่านคำตอบของเค้า</span><span aria-hidden="true">→</span></button>
+          <p class="reflection-disclaimer">ไม่มีการบันทึก ไม่มีการส่งข้อมูล และไม่มีใครสามารถกลับมาอ่านคำตอบของเธอได้</p>
+        </form>
+        <div class="reflection-results" id="reflection-results" hidden>
+          <div class="reflection-result-heading"><span class="private-tag">HIS THOUGHTS</span><h3>สิ่งที่เค้าอยากบอกเธอ</h3><p>ขอบคุณที่ลองทบทวนความรู้สึกของตัวเองนะ ต่อไปเป็นมุมมองที่เค้ามีต่อเธอ</p></div>
+          <div class="reflection-answer-grid">
+            <article class="reflection-answer">
+              <span class="answer-number">01 / WHAT I ADMIRE</span>
+              <h4>ข้อดีของเธอ</h4>
+              <p>ข้อดีของเธอมีเยอะมาก เค้าว่าเธอเรียนเก่ง มีความสามารถหลายอย่าง และถึงบางเรื่องจะไม่ถนัด เธอก็ยังพยายามจัดการมันได้ดีในแบบของตัวเอง</p>
+              <p>เค้าภูมิใจในตัวเธอมากนะ ภูมิใจที่ได้เห็นเธอเติบโต และภูมิใจที่ได้มีเธอเป็นแฟน</p>
+            </article>
+            <article class="reflection-answer">
+              <span class="answer-number">02 / SOMETHING TO CONSIDER</span>
+              <h4>สิ่งที่อยากให้ลองปรับ</h4>
+              <p>ข้อเสียของเธอมีไม่มาก เพราะเค้าเห็นว่าเธอพยายามเปลี่ยนแปลงและปรับตัวอยู่เสมอ แต่มีเรื่องหนึ่งที่เค้าอยากให้เธอลองใส่ใจ คือบางครั้งเธออาจยังไม่เห็นคุณค่าของบางสิ่งในวันที่มันยังอยู่ ไม่ว่าจะเป็นคน สัตว์ หรือสิ่งของ จนเมื่อเสียไปแล้วจึงค่อยนึกถึง</p>
+              <p>เค้าไม่ได้พูดเพื่อโทษเธอนะ แค่อยากให้เธอเห็นคุณค่าของสิ่งดี ๆ ในวันที่ยังมีมันอยู่ เพราะบางอย่างเมื่อผ่านไปแล้วอาจกลับมาเหมือนเดิมไม่ได้</p>
+            </article>
+          </div>
+          <div class="reflection-closing">
+            <p>เค้ากำลังพัฒนาตัวเอง ทั้งเรื่องการเงิน การงาน และสิ่งต่าง ๆ ในชีวิต ไม่ใช่เพื่อตัวเองเท่านั้น แต่เพราะเธอเป็นหนึ่งในแรงบันดาลใจสำคัญของเค้า</p>
+            <p>เค้าอยากเติบโตเป็นคนที่ดีขึ้น และอยากให้เราค่อย ๆ เรียนรู้ ปรับตัว และเติบโตไปด้วยกัน</p>
+            <span>ขอบคุณที่เป็นเธอนะ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section container" id="vouchers">
       <div class="section-heading reveal"><div><p class="eyebrow">A FEW LITTLE PROMISES</p><h2>Gift <em>vouchers.</em></h2></div><p class="section-description">คูปองเล็ก ๆ ที่อยากมอบให้เธอ<br>เลือกเก็บไว้ใช้เมื่อไหร่ก็ได้เลย</p></div>
       <div class="voucher-grid">
